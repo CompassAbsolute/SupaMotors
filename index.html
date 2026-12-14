@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="place" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="en" data-type="place" data-radius="soft" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -44,38 +44,27 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 <link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
-<style>
-  /* gold: the brand's third colour, on hairlines and the type moment's underline only */
-  :root { --gold: #c9a44c; }
-  .type-moment { font: var(--display-weight) clamp(48px, 7vw, 104px)/1.02 var(--font-display); letter-spacing: -0.03em; margin: 0; }
-  .type-moment span { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 3px no-repeat; padding-bottom: .04em; }
-  #stock .tile__price { color: var(--gold); }
-  .detail-strip { margin-top: var(--s-8); }
-  .detail-strip figure { margin: 0; }
-  .detail-strip img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-  .form select { width: 100%; }
-  /* the booking sits in the footer's one screen: two fields a row */
-  #book .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
-  #book .form > :is(.btn-row, .form__status) { grid-column: 1 / -1; }
-  @media (max-width: 639px) { #book .form { grid-template-columns: minmax(0, 1fr); } }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <!-- type: place (a used performance car showroom)
-     deal: hero place, nav nav-split, close none (the booking stands in its place), footer footer-visit, rhythm space,
+     order (client's): hero, featured, reviews, visit, sold, prepared, book, footer (client's reference: signup, nav, contact, huge name)
+     deal: hero place, nav capsule (client's reference), close none, rhythm space,
      buttons solid, mark stack, offer strip, place bleed (not used: the chapters carry the place), type moment address,
      rooms layout (not used)
      palette: the client's own red, black and gold (start.mjs brand); type albert
      moments: picture-develops on the showroom photograph (#visit), photo-chapters (#prepared) -->
-<header class="nav nav--split">
+<header class="nav nav--centre nav--capsule">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="nav__badge" aria-hidden="true"><span class="mark" data-mark="stack"></span></span>SupaMotors</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#stock">Stock</a></div>
-      <div class="nav__item"><a class="nav__link" href="#prepared">How we prepare</a></div>
+      <div class="nav__item"><a class="nav__link" href="inventory.html">Inventory</a></div>
+      <div class="nav__item"><a class="nav__link" href="#featured">Featured</a></div>
+      <div class="nav__item"><a class="nav__link" href="#reviews">Reviews</a></div>
       <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
+      <span class="nav__glide" aria-hidden="true"></span>
     </nav>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>SupaMotors</a>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#book">Book a test drive</a>
     </div>
@@ -94,10 +83,38 @@
         <p class="hero__lead">BMW M, Porsche, Audi RS and AMG, each one inspected and road-tested before sale.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#book">Book a test drive<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#stock">Browse stock</a>
+          <a class="btn btn--secondary" href="#featured">See featured cars</a>
         </div>
       </div>
     </div></div>
+  </section>
+
+  <section class="section" id="featured" aria-labelledby="featured-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="featured-h">Featured cars this month</h2>
+        <p>Two of the 12 cars on the showroom floor, inspected and ready to drive. <a class="link" href="inventory.html">See all 12 in stock</a></p>
+      </div>
+      <div class="grid">
+        <a class="tile span-6" href="cars/bmw-m4-competition.html"><div class="tile__media"><img src="img/feat-1.jpg" srcset="img/feat-1-sm.jpg 700w, img/feat-1.jpg 1400w" sizes="(min-width: 1024px) 588px, 100vw" width="1400" height="1050" alt="A red BMW M4 Competition coupe outside a glass showroom" loading="lazy"></div><div class="tile__head"><h3>BMW M4 Competition</h3><span class="tile__price" data-assumed>£58,900</span></div><p class="tile__facts" data-assumed>2022, 14,200 miles, automatic</p></a>
+        <a class="tile span-6" href="cars/porsche-911-964.html"><div class="tile__media"><img src="img/feat-2.jpg" srcset="img/feat-2-sm.jpg 700w, img/feat-2.jpg 1400w" sizes="(min-width: 1024px) 588px, 100vw" width="1400" height="1050" alt="A black Porsche 911 of the 964 generation under a carport" loading="lazy"></div><div class="tile__head"><h3>Porsche 911 Carrera (964)</h3><span class="tile__price" data-assumed>£84,500</span></div><p class="tile__facts" data-assumed>1992, 61,000 miles, manual</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" aria-labelledby="reviews-h">
+    <!-- sample reviews for the mock: replace with the client's own, with permission -->
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="reviews-h">Reviews from our buyers</h2>
+        <p>What people said after driving their car home.</p>
+      </div>
+      <div class="grid grid--top">
+        <figure class="quote review span-4" data-assumed><blockquote>The car was exactly as described, and the inspection notes came with it. Collected on a Saturday and drove it home.</blockquote><figcaption class="person"><img src="img/car-1-sm.jpg" width="40" height="40" alt="A red BMW M4 Competition" loading="lazy"><span><strong>Priya</strong>, bought a BMW M4 Competition</span></figcaption></figure>
+        <figure class="quote review span-4" data-assumed><blockquote>I drove three cars back to back before choosing. Nobody hurried me, and the road test route was a proper one.</blockquote><figcaption class="person"><img src="img/car-2-sm.jpg" width="40" height="40" alt="A black Porsche 911" loading="lazy"><span><strong>Tom</strong>, bought a Porsche 911 (964)</span></figcaption></figure>
+        <figure class="quote review span-4" data-assumed><blockquote>Both keys, the full service history and a tank of fuel. The handover took twenty minutes, not an afternoon.</blockquote><figcaption class="person"><img src="img/car-3-sm.jpg" width="40" height="40" alt="A black Audi RS 6 Avant" loading="lazy"><span><strong>Daniel</strong>, bought an Audi RS 6 Avant</span></figcaption></figure>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
@@ -109,7 +126,7 @@
           <div class="visit__cols">
             <div class="visit__col stack-4">
               <address class="visit__address" data-assumed>SupaMotors<br>Riverside</address>
-              <a class="link" href="#stock">Browse stock</a>
+              <a class="link" href="#featured">See featured cars</a>
             </div>
             <div class="visit__col">
               <dl class="hours" data-tz="Europe/London" data-assumed><dt>Mon to Fri</dt><dd>9 to 19</dd><dt>Sat</dt><dd>9 to 17</dd><dt>Sun</dt><dd>Closed</dd></dl>
@@ -125,17 +142,17 @@
     </div>
   </section>
 
-  <section class="section" id="stock" aria-labelledby="stock-h">
+  <section class="section" id="sold" aria-labelledby="sold-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="stock-h">Performance cars in stock</h2>
-        <p>On the showroom floor this week and ready to drive.</p>
+        <h2 id="sold-h">Recently sold cars</h2>
+        <p>Cars that left the showroom in the last few weeks.</p>
       </div>
       <div class="grid">
-        <a class="tile tile--portrait span-3" href="#book" data-car="BMW M4 Competition"><div class="tile__media"><img src="img/car-1.jpg" srcset="img/car-1-sm.jpg 360w, img/car-1.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="A red BMW M4 Competition coupe, front three-quarter view" loading="lazy"></div><div class="tile__head"><h3>BMW M4 Competition</h3><span class="tile__price" data-assumed>£58,900</span></div><p class="tile__facts" data-assumed>2022, 14,200 miles, automatic</p></a>
-        <a class="tile tile--portrait span-3" href="#book" data-car="Porsche 911 Carrera (964)"><div class="tile__media"><img src="img/car-2.jpg" srcset="img/car-2-sm.jpg 360w, img/car-2.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="A black classic Porsche 911 under a carport" loading="lazy"></div><div class="tile__head"><h3>Porsche 911 (964)</h3><span class="tile__price" data-assumed>£84,500</span></div><p class="tile__facts" data-assumed>1992, 61,000 miles, manual</p></a>
-        <a class="tile tile--portrait span-3" href="#book" data-car="Audi RS 6 Avant"><div class="tile__media"><img src="img/car-3.jpg" srcset="img/car-3-sm.jpg 360w, img/car-3.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="The rear of a black Audi RS 6 Avant estate" loading="lazy"></div><div class="tile__head"><h3>Audi RS 6 Avant</h3><span class="tile__price" data-assumed>£72,000</span></div><p class="tile__facts" data-assumed>2021, 28,400 miles, automatic</p></a>
-        <a class="tile tile--portrait span-3" href="#book" data-car="BMW 435i M Sport"><div class="tile__media"><img src="img/car-4.jpg" srcset="img/car-4-sm.jpg 360w, img/car-4.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="A black BMW 4 Series coupe on an empty car park" loading="lazy"></div><div class="tile__head"><h3>BMW 435i M Sport</h3><span class="tile__price" data-assumed>£19,750</span></div><p class="tile__facts" data-assumed>2016, 52,300 miles, automatic</p></a>
+        <a class="tile tile--portrait span-3" href="cars/bmw-m4-coupe.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/sold-1.jpg" srcset="img/sold-1-sm.jpg 360w, img/sold-1.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="A black BMW M4 coupe driving past autumn trees" loading="lazy"></div><div class="tile__head"><h3>BMW M4 Coupe</h3></div><p class="tile__facts" data-assumed>2020, 22,800 miles, sold in November</p></a>
+        <a class="tile tile--portrait span-3" href="cars/audi-s7-sportback.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/sold-2.jpg" srcset="img/sold-2-sm.jpg 360w, img/sold-2.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="A black Audi S7 Sportback parked in front of autumn trees" loading="lazy"></div><div class="tile__head"><h3>Audi S7 Sportback</h3></div><p class="tile__facts" data-assumed>2021, 19,500 miles, sold in November</p></a>
+        <a class="tile tile--portrait span-3" href="cars/audi-rs6-avant.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/car-3.jpg" srcset="img/car-3-sm.jpg 360w, img/car-3.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="The rear of a black Audi RS 6 Avant estate" loading="lazy"></div><div class="tile__head"><h3>Audi RS 6 Avant</h3></div><p class="tile__facts" data-assumed>2021, 28,400 miles, sold in October</p></a>
+        <a class="tile tile--portrait span-3" href="cars/bmw-435i-m-sport.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/car-4.jpg" srcset="img/car-4-sm.jpg 360w, img/car-4.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="A black BMW 4 Series coupe on an empty car park" loading="lazy"></div><div class="tile__head"><h3>BMW 435i M Sport</h3></div><p class="tile__facts" data-assumed>2016, 52,300 miles, sold in October</p></a>
       </div>
     </div>
   </section>
@@ -163,65 +180,85 @@
     </div>
   </section>
 
-</main>
-
-<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta" id="book">
+  <section class="section" id="book" aria-labelledby="book-h">
+    <!-- the button opens the booking flow (#booking, booking.js) -->
+    <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6">
           <div class="section-head">
-            <h2 id="close-h">Book a test drive</h2>
+            <h2 id="book-h">Book a test drive</h2>
             <p>We reply within a day to confirm your time.</p>
           </div>
-          <form class="form" action="mailto:hello@supamotors.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your test drive request is in. We reply within a day." novalidate>
-            <div class="field"><label for="f-car">Car</label>
-              <select id="f-car" name="car" required aria-describedby="f-car-err">
-                <option value="">Choose a car</option>
-                <option>BMW M4 Competition</option><option>Porsche 911 Carrera (964)</option><option>Audi RS 6 Avant</option><option>BMW 435i M Sport</option>
-                </select>
-              <p class="field__error" id="f-car-err" hidden>Choose the car you want to drive.</p></div>
-            <div class="field"><label for="f-date">Day and time</label>
-              <input id="f-date" name="date" type="text" autocomplete="off" required aria-describedby="f-date-err">
-              <p class="field__error" id="f-date-err" hidden>Write the day and time that suits you.</p></div>
-            <div class="field"><label for="f-name">Name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-              <p class="field__error" id="f-name-err" hidden>Write the name the booking is under.</p></div>
-            <div class="field"><label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-              <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Book a test drive</button></div>
-            <p class="form__status" role="status" data-form-status></p>
-          </form>
+          <ol class="book-steps">
+            <li><span>1</span>Choose the car you want to drive</li>
+            <li><span>2</span>Pick a day and time, Monday to Saturday</li>
+            <li><span>3</span>We confirm within a day; bring your licence</li>
+          </ol>
+          <div class="btn-row"><a class="btn btn--primary" href="#book" data-book>Book a test drive<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.5"><img src="img/book.jpg" srcset="img/book-sm.jpg 750w, img/book.jpg 1200w" sizes="(min-width: 1024px) 50vw, 100vw" alt="A red sports car parked inside a showroom" width="1200" height="900" loading="lazy"></figure>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.05"><img src="img/book.jpg" srcset="img/book-sm.jpg 750w, img/book.jpg 1200w" sizes="(min-width: 1024px) 50vw, 100vw" alt="A red sports car parked inside a showroom" width="1200" height="900" loading="lazy"></figure>
       </div>
     </div>
-    <div class="closing__links">
-      <nav class="footer__nav" aria-label="Footer">
-        <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>SupaMotors</a>
-        <a href="#stock">Stock</a><a href="#prepared">How we prepare</a><a href="#visit">Visit</a><a href="mailto:hello@supamotors.example">Email us</a>
+  </section>
+</main>
+
+<footer class="footer closing footer--gf" id="contact">
+  <div class="wrap">
+    <div class="grid gf__top">
+      <form class="gf__signup span-4" action="mailto:hello@supamotors.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the list. New stock lands in your inbox first." novalidate>
+        <p class="gf__title">Hear about new stock first</p>
+        <div class="field"><label for="s-email">Email</label>
+          <input id="s-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="s-email-err">
+          <p class="field__error" id="s-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+        <button class="btn btn--secondary" type="submit">Get stock alerts</button>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+      <nav class="gf__nav span-4" aria-label="Footer">
+        <a href="inventory.html">Inventory</a><a href="#featured">Featured</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a><a href="#sold">Sold</a><a href="#prepared">How we prepare</a><a href="#book">Test drives</a>
       </nav>
-      <div class="footer__legal">
-        <span>&copy; 2026 SupaMotors</span>
+      <div class="gf__contact span-4">
+        <a href="mailto:sales@supamotors.example">Email sales</a>
+        <a href="mailto:workshop@supamotors.example">Email the workshop</a>
         <a class="credits" href="credits.html">Photographs via Unsplash</a>
+        <p class="gf__status" data-assumed><span aria-hidden="true"></span>Test drives Monday to Saturday</p>
       </div>
+    </div>
+    <div class="gf__bottom">
+      <p class="gf__legal"><span>&copy; 2026 SupaMotors</span><span>Used performance cars in Riverside</span></p>
+      <p class="gf__word" aria-hidden="true">SupaMotors</p>
     </div>
   </div>
 </footer>
+
+<dialog class="bk" id="booking" aria-label="Book a test drive" data-endpoint="" data-email="sales@supamotors.example">
+  <div class="bk-progress" role="progressbar" aria-label="Booking progress"><div class="bk-fill"></div></div>
+  <div class="bk-head">
+    <span class="nav__logo"><span class="nav__badge" aria-hidden="true"><span class="mark" data-mark="stack"></span></span>SupaMotors</span>
+    <div class="bk-head__right"><span class="bk-counter"></span><button type="button" class="bk-exit">Exit</button></div>
+  </div>
+  <div class="bk-main"><div class="bk-wrap"><div class="bk-alert" role="alert" hidden></div><div class="bk-body"></div></div></div>
+  <div class="bk-foot"><div class="bk-foot__in">
+    <button type="button" class="bk-back" hidden>Back</button>
+    <div class="bk-foot__right"><span class="bk-keyhint">Press Enter ↵</span><button type="button" class="btn btn--primary bk-next"><span>Continue</span></button></div>
+  </div></div>
+</dialog>
 
 <nav class="actionbar" aria-label="Quick actions">
   <a class="btn btn--primary" href="#book">Book a test drive</a>
 </nav>
 
 <script>
-  // a stock card opens the booking with its car chosen
-  document.querySelectorAll('[data-car]').forEach(a => a.addEventListener('click', () => {
-    const s = document.getElementById('f-car');
-    const o = [...s.options].find(o => o.text === a.dataset.car);
-    if (o) s.value = o.text;
-  }));
+  // the red glide follows the word under the pointer or the focus
+  (() => {
+    const nav = document.querySelector('.nav--capsule .nav__links'), g = nav && nav.querySelector('.nav__glide');
+    if (!g) return;
+    const to = (a) => { const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+      g.style.width = (r.width - 24) + 'px'; g.style.transform = `translateX(${r.left - n.left + 12}px)`; g.style.opacity = 1; };
+    nav.querySelectorAll('.nav__link').forEach(a => { a.addEventListener('mouseenter', () => to(a)); a.addEventListener('focus', () => to(a)); });
+    nav.addEventListener('mouseleave', () => g.style.opacity = 0);
+  })();
 </script>
+<script type="module" src="booking.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>

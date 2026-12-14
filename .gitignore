@@ -2,3 +2,6 @@
 assets/
 .taste-skill/
 shots/
+
+# local preview config
+.claude/

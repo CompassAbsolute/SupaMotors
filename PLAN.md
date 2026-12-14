@@ -62,3 +62,19 @@ All are stand-ins for the client's own shots. Credits go in one footer line (Uns
 4. Download the photos locally (sized and compressed), write the credits line.
 5. Add the 3D section if chosen.
 6. Run the checks (`consistency`, `check.mjs`, `shoot`, `perf`), then `gate.mjs` until it passes.
+
+## Booking workflow (draft: edit this, then I build it)
+
+A stand-in form sits in `#book` until this is agreed. Proposed flow, all on the page, one step visible at a time:
+
+1. **Pick a car.** Photo cards of the cars in stock (the featured two for now). Clicking a featured card on the page skips to step 2 with that car chosen.
+2. **Pick a day and time.** A two-week calendar strip (Mon to Sat, Sundays greyed out) and hourly slots, 9:00 to 17:00. Taken slots greyed out (sample data in the mock).
+3. **Your details.** Name, email, phone (optional), and a tick box: "I'll bring my full driving licence". Optional: part-exchange yes/no, with the car's reg if yes.
+4. **Review and confirm.** Summary card (car photo, day, time, name) with Edit links back to each step, then "Book a test drive".
+5. **Confirmation.** "Your test drive is requested", with an Add to calendar link (.ics file) and a "We reply within a day" note.
+
+Open questions:
+- Does the mock save anything, or just show the confirmation? (A static site can only open an email or show a message; a real booking needs a backend or a service such as Cal.com.)
+- Steps 1 and 2 merged into one screen, or kept apart?
+- Part-exchange and finance questions: in or out?
+- Progress shown as a step bar (1 of 4) or as numbered tabs?
