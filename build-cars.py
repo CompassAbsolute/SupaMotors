@@ -210,7 +210,7 @@ def page(c):
                    f'<a class="btn btn--secondary" href="mailto:sales@supamotors.example?subject={c["name"].replace(" ", "%20")}">Ask about this car</a>')
     tag = '<span class="sold-tag sold-tag--hero">Sold</span>' if sold else ''
     gallery = ''.join(
-        f'<figure class="pl-photo span-4" style="--pl-r: 1"><img src="../img/cars/{c["slug"]}-{i}.webp" srcset="../img/cars/{c["slug"]}-{i}-sm.webp 480w, ../img/cars/{c["slug"]}-{i}.webp 900w" sizes="(min-width: 1024px) 384px, 100vw" width="900" height="675" alt="{alt}" loading="lazy"></figure>'
+        f'<figure class="pl-photo span-4" style="--pl-r: 1"><button type="button" class="gal-open m-zoom" data-photo="../img/cars/{c["slug"]}-{i}.webp" aria-label="Open photo {i} full size"><img src="../img/cars/{c["slug"]}-{i}.webp" srcset="../img/cars/{c["slug"]}-{i}-sm.webp 480w, ../img/cars/{c["slug"]}-{i}.webp 900w" sizes="(min-width: 1024px) 384px, 100vw" width="900" height="675" alt="{alt}" loading="lazy"></button></figure>'
         for i, alt in enumerate(c['crops'], 1))
     figures = ''.join(f'<div class="car-fig"><dt>{l}</dt><dd>{v}</dd></div>' for v, l in c['figures'])
     spec = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in c['spec'])
@@ -266,6 +266,10 @@ def page(c):
     <div class="wrap">
       <div class="section-head"><h2 id="gallery-h">The {c['name']} up close</h2><p>Photographed on our forecourt before it was listed.</p></div>
       <div class="grid">{gallery}</div>
+      <dialog class="viewer" data-viewer aria-label="Photographs of the {c['name']}">
+        <img src="" alt="" width="900" height="675">
+        <div class="viewer__bar"><button type="button" class="bk-chip" data-prev>Previous</button><span data-step-count></span><button type="button" class="bk-chip" data-next>Next</button><button type="button" class="bk-chip" data-close>Close</button></div>
+      </dialog>
     </div>
   </section>
 
@@ -340,7 +344,7 @@ def at_root(html):
 
 
 tiles = ''.join(
-    f'<a class="tile span-4" href="cars/{c["slug"]}.html"><div class="tile__media"><img src="img/cars/{c["slug"]}-tile.webp" width="800" height="600" alt="{c["alt"]}" loading="lazy"></div>'
+    f'<a class="tile span-4" href="cars/{c["slug"]}.html" data-price="{re.sub(r"\D", "", c["price"])}" data-year="{c["year"]}" data-miles="{re.sub(r"\D", "", c["facts"].split(", ")[1])}" style="view-transition-name: t-{c["slug"]}"><div class="tile__media"><img src="img/cars/{c["slug"]}-tile.webp" width="800" height="600" alt="{c["alt"]}" loading="lazy"></div>'
     f'<div class="tile__head"><h3>{c["name"]}</h3><span class="tile__price" data-assumed>{c["price"]}</span></div><p class="tile__facts" data-assumed>{c["facts"]}</p></a>'
     for c in stock)
 inv_head = home[:home.index('</head>')]
@@ -363,9 +367,14 @@ inventory = f'''{inv_head}</head>
     </div></div>
   </section>
 
-  <section class="section" id="stock" style="--h: 2" aria-labelledby="stock-h">
+  <section class="section" id="stock" style="--h: 2" data-stock aria-labelledby="stock-h">
     <div class="wrap">
       <div class="section-head"><h2 id="stock-h">Used cars for sale in Riverside</h2><p>Open a car for its photographs, specification and inspection report, then reserve it or book a drive.</p></div>
+      <div class="stock-bar">
+        <div class="bk-chips" role="group" aria-label="Price"><button type="button" class="bk-chip is-selected" data-band="all" aria-pressed="true">Any price</button><button type="button" class="bk-chip" data-band="0-50000" aria-pressed="false">Under £50,000</button><button type="button" class="bk-chip" data-band="50000-100000" aria-pressed="false">£50,000 to £100,000</button><button type="button" class="bk-chip" data-band="100000-1000000" aria-pressed="false">Over £100,000</button></div>
+        <label class="stock-sort">Sort by <select data-sort><option value="">Featured</option><option value="price-up">Price, lowest first</option><option value="price-down">Price, highest first</option><option value="miles">Fewest miles</option><option value="year">Newest</option></select></label>
+        <p class="stock-count" data-count aria-live="polite">Showing {len(stock)} of {len(stock)} cars</p>
+      </div>
       <div class="grid">{tiles}</div>
     </div>
   </section>
