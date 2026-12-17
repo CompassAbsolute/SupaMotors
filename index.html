@@ -57,7 +57,7 @@
 <header class="nav nav--centre nav--capsule">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="nav__badge" aria-hidden="true"><span class="mark" data-mark="stack"></span></span>SupaMotors</a>
+    <a class="nav__logo" href="index.html"><span class="nav__badge" aria-hidden="true"><span class="mark" data-mark="stack"></span></span>SupaMotors</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="inventory.html">Inventory</a></div>
       <div class="nav__item"><a class="nav__link" href="#featured">Featured</a></div>
@@ -142,17 +142,19 @@
     </div>
   </section>
 
-  <section class="section" id="sold" aria-labelledby="sold-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="sold-h">Recently sold cars</h2>
-        <p>Cars that left the showroom in the last few weeks.</p>
+  <section class="section sold-run" id="sold" aria-labelledby="sold-h" data-sold-run>
+    <div class="sold-run__pin">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="sold-h">Recently sold cars</h2>
+          <p>Cars that left the showroom in the last few weeks.</p>
+        </div>
       </div>
-      <div class="grid">
-        <a class="tile tile--portrait span-3" href="cars/bmw-m4-coupe.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/sold-1.jpg" srcset="img/sold-1-sm.jpg 360w, img/sold-1.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="A black BMW M4 coupe driving past autumn trees" loading="lazy"></div><div class="tile__head"><h3>BMW M4 Coupe</h3></div><p class="tile__facts" data-assumed>2020, 22,800 miles, sold in November</p></a>
-        <a class="tile tile--portrait span-3" href="cars/audi-s7-sportback.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/sold-2.jpg" srcset="img/sold-2-sm.jpg 360w, img/sold-2.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="A black Audi S7 Sportback parked in front of autumn trees" loading="lazy"></div><div class="tile__head"><h3>Audi S7 Sportback</h3></div><p class="tile__facts" data-assumed>2021, 19,500 miles, sold in November</p></a>
-        <a class="tile tile--portrait span-3" href="cars/audi-rs6-avant.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/car-3.jpg" srcset="img/car-3-sm.jpg 360w, img/car-3.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="The rear of a black Audi RS 6 Avant estate" loading="lazy"></div><div class="tile__head"><h3>Audi RS 6 Avant</h3></div><p class="tile__facts" data-assumed>2021, 28,400 miles, sold in October</p></a>
-        <a class="tile tile--portrait span-3" href="cars/bmw-435i-m-sport.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/car-4.jpg" srcset="img/car-4-sm.jpg 360w, img/car-4.jpg 600w" sizes="(min-width: 1024px) 282px, 50vw" width="600" height="750" alt="A black BMW 4 Series coupe on an empty car park" loading="lazy"></div><div class="tile__head"><h3>BMW 435i M Sport</h3></div><p class="tile__facts" data-assumed>2016, 52,300 miles, sold in October</p></a>
+      <div class="sold-run__track">
+        <a class="tile sold-card" href="cars/bmw-m4-coupe.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/cars/bmw-m4-coupe-hero.webp" srcset="img/cars/bmw-m4-coupe-hero-sm.webp 800w, img/cars/bmw-m4-coupe-hero.webp 2000w" sizes="(min-width: 768px) 60vw, 85vw" width="2000" height="1125" alt="A black BMW M4 coupe driving past autumn trees" loading="lazy"></div><div class="tile__head"><h3>BMW M4 Coupe</h3></div><p class="tile__facts" data-assumed>2020, 22,800 miles, sold in November</p></a>
+        <a class="tile sold-card" href="cars/audi-s7-sportback.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/cars/audi-s7-sportback-hero.webp" srcset="img/cars/audi-s7-sportback-hero-sm.webp 800w, img/cars/audi-s7-sportback-hero.webp 2000w" sizes="(min-width: 768px) 60vw, 85vw" width="2000" height="1125" alt="A black Audi S7 Sportback parked in front of autumn trees" loading="lazy"></div><div class="tile__head"><h3>Audi S7 Sportback</h3></div><p class="tile__facts" data-assumed>2021, 19,500 miles, sold in November</p></a>
+        <a class="tile sold-card" href="cars/audi-rs6-avant.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/cars/audi-rs6-avant-hero.webp" srcset="img/cars/audi-rs6-avant-hero-sm.webp 800w, img/cars/audi-rs6-avant-hero.webp 2000w" sizes="(min-width: 768px) 60vw, 85vw" width="2000" height="1125" alt="The rear of a black Audi RS 6 Avant estate" loading="lazy"></div><div class="tile__head"><h3>Audi RS 6 Avant</h3></div><p class="tile__facts" data-assumed>2021, 28,400 miles, sold in October</p></a>
+        <a class="tile sold-card" href="cars/bmw-435i-m-sport.html"><div class="tile__media"><span class="sold-tag">Sold</span><img src="img/cars/bmw-435i-m-sport-hero.webp" srcset="img/cars/bmw-435i-m-sport-hero-sm.webp 800w, img/cars/bmw-435i-m-sport-hero.webp 2000w" sizes="(min-width: 768px) 60vw, 85vw" width="2000" height="1125" alt="A black BMW 4 Series coupe on an empty car park" loading="lazy"></div><div class="tile__head"><h3>BMW 435i M Sport</h3></div><p class="tile__facts" data-assumed>2016, 52,300 miles, sold in October</p></a>
       </div>
     </div>
   </section>
@@ -262,5 +264,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="ui.js"></script>
 </body>
 </html>

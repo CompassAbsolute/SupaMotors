@@ -51,7 +51,7 @@
 <header class="nav nav--centre nav--capsule">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="nav__badge" aria-hidden="true"><span class="mark" data-mark="stack"></span></span>SupaMotors</a>
+    <a class="nav__logo" href="../index.html"><span class="nav__badge" aria-hidden="true"><span class="mark" data-mark="stack"></span></span>SupaMotors</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="../inventory.html">Inventory</a></div>
       <div class="nav__item"><a class="nav__link" href="../index.html#featured">Featured</a></div>
@@ -83,7 +83,11 @@
   <section class="section" id="gallery" aria-labelledby="gallery-h">
     <div class="wrap">
       <div class="section-head"><h2 id="gallery-h">The Porsche 911 GT3 (991.2) up close</h2><p>Photographed on our forecourt before it was listed.</p></div>
-      <div class="grid"><figure class="pl-photo span-4" style="--pl-r: 1"><img src="../img/cars/porsche-911-gt3-1.webp" srcset="../img/cars/porsche-911-gt3-1-sm.webp 480w, ../img/cars/porsche-911-gt3-1.webp 900w" sizes="(min-width: 1024px) 384px, 100vw" width="900" height="675" alt="Its swan-neck rear wing" loading="lazy"></figure><figure class="pl-photo span-4" style="--pl-r: 1"><img src="../img/cars/porsche-911-gt3-2.webp" srcset="../img/cars/porsche-911-gt3-2-sm.webp 480w, ../img/cars/porsche-911-gt3-2.webp 900w" sizes="(min-width: 1024px) 384px, 100vw" width="900" height="675" alt="Its LED tail light" loading="lazy"></figure><figure class="pl-photo span-4" style="--pl-r: 1"><img src="../img/cars/porsche-911-gt3-3.webp" srcset="../img/cars/porsche-911-gt3-3-sm.webp 480w, ../img/cars/porsche-911-gt3-3.webp 900w" sizes="(min-width: 1024px) 384px, 100vw" width="900" height="675" alt="Its rear tyre and bumper" loading="lazy"></figure></div>
+      <div class="grid"><figure class="pl-photo span-4" style="--pl-r: 1"><button type="button" class="gal-open m-zoom" data-photo="../img/cars/porsche-911-gt3-1.webp" aria-label="Open photo 1 full size"><img src="../img/cars/porsche-911-gt3-1.webp" srcset="../img/cars/porsche-911-gt3-1-sm.webp 480w, ../img/cars/porsche-911-gt3-1.webp 900w" sizes="(min-width: 1024px) 384px, 100vw" width="900" height="675" alt="Its swan-neck rear wing" loading="lazy"></button></figure><figure class="pl-photo span-4" style="--pl-r: 1"><button type="button" class="gal-open m-zoom" data-photo="../img/cars/porsche-911-gt3-2.webp" aria-label="Open photo 2 full size"><img src="../img/cars/porsche-911-gt3-2.webp" srcset="../img/cars/porsche-911-gt3-2-sm.webp 480w, ../img/cars/porsche-911-gt3-2.webp 900w" sizes="(min-width: 1024px) 384px, 100vw" width="900" height="675" alt="Its LED tail light" loading="lazy"></button></figure><figure class="pl-photo span-4" style="--pl-r: 1"><button type="button" class="gal-open m-zoom" data-photo="../img/cars/porsche-911-gt3-3.webp" aria-label="Open photo 3 full size"><img src="../img/cars/porsche-911-gt3-3.webp" srcset="../img/cars/porsche-911-gt3-3-sm.webp 480w, ../img/cars/porsche-911-gt3-3.webp 900w" sizes="(min-width: 1024px) 384px, 100vw" width="900" height="675" alt="Its rear tyre and bumper" loading="lazy"></button></figure></div>
+      <dialog class="viewer" data-viewer aria-label="Photographs of the Porsche 911 GT3 (991.2)">
+        <img src="" alt="" width="900" height="675">
+        <div class="viewer__bar"><button type="button" class="bk-chip" data-prev>Previous</button><span data-step-count></span><button type="button" class="bk-chip" data-next>Next</button><button type="button" class="bk-chip" data-close>Close</button></div>
+      </dialog>
     </div>
   </section>
 
@@ -175,5 +179,6 @@
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
+<script type="module" src="../ui.js"></script>
 </body>
 </html>
